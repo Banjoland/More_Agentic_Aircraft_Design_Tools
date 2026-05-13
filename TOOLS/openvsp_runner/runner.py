@@ -16,9 +16,11 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-OPENVSP_LAUNCHER = Path(
-    r"C:\Users\asgin\OneDrive\Documents\ENGINEERING\AERO\OpenVSP-3.49.0-win64\openvsp-python.cmd"
-)
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(_PROJECT_ROOT))
+from TOOLS.shared.config import get_openvsp_launcher  # noqa: E402
+
+OPENVSP_LAUNCHER = get_openvsp_launcher()
 
 
 @dataclass

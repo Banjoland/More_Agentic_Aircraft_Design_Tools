@@ -31,8 +31,10 @@ from pathlib import Path
 # ── Paths ──────────────────────────────────────────────────────────────────────
 _HERE = Path(__file__).resolve().parent
 _PROJECT_ROOT = _HERE.parents[3]
+sys.path.insert(0, str(_PROJECT_ROOT))
+from TOOLS.shared.config import get_xflr5_exe  # noqa: E402
 
-XFLR5_EXE   = Path(r"C:\Users\asgin\OneDrive\Documents\ENGINEERING\AERO\xflr5_6.61_win64\xflr5.exe")
+XFLR5_EXE   = get_xflr5_exe()
 DAT_DIR      = _HERE / "dat"
 SCRIPT_DIR   = _HERE / "xflr5_scripts"
 OUTPUT_DIR   = _HERE / "xflr5_output"
@@ -155,8 +157,10 @@ print(f"  Script     : {script_path}")
 print(f"  Timeout    : {TIMEOUT_SEC}s")
 
 xflr5_ok = False
-if not XFLR5_EXE.exists():
-    print(f"[warn] xflr5 executable not found at {XFLR5_EXE}", file=sys.stderr)
+if XFLR5_EXE is None or not XFLR5_EXE.exists():
+    xflr5_path_str = str(XFLR5_EXE) if XFLR5_EXE else "not configured"
+    print(f"[warn] xflr5 executable not found ({xflr5_path_str}). "
+          "Set XFLR5_EXE env var or add 'xflr5_exe' to tools_config.json.", file=sys.stderr)
 else:
     try:
         env = dict(os.environ)

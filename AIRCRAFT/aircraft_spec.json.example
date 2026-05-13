@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy this file to aircraft_spec.json and fill in values for your aircraft. All units are SI.",
+  "mtow_kg": null,
+  "vstall_limit_ms": null,
+  "engine_power_hp": null,
+  "cruise_speed_ms": null,
+  "vcruise_ref_ms": null,
+  "empty_mass_spec_kg": null,
+  "x_cg_m": null,
+  "wing_area_m2": null,
+  "wing_span_m": null,
+  "wing_mac_m": null
+}
